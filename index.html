@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Pintar - Rico & Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header-wrapper">
+        <h1 class="rgb-text">
+            <i class="fa-solid fa-microchip"></i> 
+            <span>KALKULATOR PINTAR</span>
+        </h1>
+        <p class="sub-title">Sistem Informasi Edition</p>
+    </div>
+
+    <main>
+        <div class="kalkulator-card">
+            <div class="display-container">
+                <div class="input-wrapper">
+                    <input type="number" id="angka1" placeholder="0">
+                    <span class="operator-display" id="opSymbol">?</span>
+                    <input type="number" id="angka2" placeholder="0">
+                </div>
+                <div class="hasil-box">
+                    <h2 id="displayHasil">0</h2>
+                </div>
+            </div>
+
+            <div class="button-grid">
+                <button class="btn-op" onclick="hitung('tambah')"><i class="fa-solid fa-plus"></i></button>
+                <button class="btn-op" onclick="hitung('kurang')"><i class="fa-solid fa-minus"></i></button>
+                <button class="btn-op" onclick="hitung('kali')"><i class="fa-solid fa-xmark"></i></button>
+                <button class="btn-op" onclick="hitung('bagi')"><i class="fa-solid fa-divide"></i></button>
+                <button class="btn-reset" onclick="resetKalkulator()"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+
+            <div class="riwayat-container">
+                <div class="riwayat-header">
+                    <span><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</span>
+                    <button onclick="hapusRiwayat()" class="btn-clear-history">Hapus</button>
+                </div>
+                <ul id="daftarRiwayat"></ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="team-badges">
+            <span class="badge">Rico - 2247101177</span>
+            <span class="badge">Khosyi - 2247101161</span>
+            <span class="badge">Andy - 2247101179</span>
+        </div>
+    </footer>
+
+    <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

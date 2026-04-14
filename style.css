@@ -1,0 +1,196 @@
+:root {
+    --primary: #6c5ce7;
+    --accent: #00cec9;
+    --bg-dark: #0f0c29;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f0c29;
+    background: linear-gradient(135deg, #0f0c29, #1a1a2e, #0f0c29);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Judul RGB Glow */
+.header-wrapper {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+.rgb-text {
+    font-size: 2.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.rgb-text i {
+    color: var(--accent);
+    filter: drop-shadow(0 0 10px var(--accent));
+}
+
+.rgb-text span {
+    background: linear-gradient(to right, #00cec9, #6c5ce7, #ff7f50, #00cec9);
+    background-size: 200% auto;
+    background-clip: text; /* Standar */
+    -webkit-background-clip: text; /* Untuk Browser berbasis Webkit */
+    -webkit-text-fill-color: transparent;
+    animation: flowRGB 3s linear infinite;
+    filter: drop-shadow(0 0 2px rgba(0, 206, 201, 0.4));
+}
+
+@keyframes flowRGB {
+    to { background-position: 200% center; }
+}
+
+.sub-title {
+    color: white;
+    opacity: 0.6;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+/* Kalkulator Card */
+.kalkulator-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.display-container {
+    background: rgba(0,0,0,0.3);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* Layout Input Kanan-Kiri */
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+input {
+    width: 42%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--glass);
+    color: white;
+    font-size: 1.8rem;
+    text-align: center;
+    outline: none;
+    padding-bottom: 5px;
+}
+
+input:focus {
+    border-bottom-color: var(--accent);
+}
+
+.operator-display {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 2rem;
+    flex: 1;
+    text-align: center;
+}
+
+.hasil-box {
+    text-align: right;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.5rem;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Button Grid */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    border-radius: 15px;
+    background: var(--glass);
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-reset { 
+    color: #ff4757; 
+    background: rgba(255, 71, 87, 0.1); 
+}
+
+.btn-reset:hover { 
+    background: #ff4757; 
+    color: white; 
+}
+
+/* Riwayat */
+.riwayat-container { margin-top: 25px; color: white; }
+.riwayat-header { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 0.8rem; 
+    margin-bottom: 10px; 
+    opacity: 0.7; 
+}
+.btn-clear-history { background: transparent; color: #ff4757; border: none; cursor: pointer; }
+
+ul { max-height: 120px; overflow-y: auto; list-style: none; }
+li {
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 8px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Footer */
+footer { margin-top: auto; padding: 20px; }
+.badge { 
+    background: var(--glass); 
+    color: white; 
+    padding: 8px 15px; 
+    border-radius: 20px; 
+    font-size: 0.7rem; 
+    border: 1px solid rgba(255,255,255,0.1); 
+    margin: 0 5px; 
+}
